@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewPort" content="width=device=width, initial-scale=1"/>
+  <title>SHUBHO E-Commerce template</title>
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#0d6efd;
+      --muted:#6b7280;
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --radius:12px;
+      --shadow: 0 8px 28px rgba(2,6,23,0.06);
+      --max-width:1200px;
+      --container-padding:18px;
+      --nav-height:68px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif}
+    body{background:var(--bg);color:#0b1220;line-height:1.45;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* layout */
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 var(--container-padding)}
+    header{height:var(--nav-height);background:#fff;box-shadow:var(--shadow);position:sticky;top:0;z-index:1000}
+    .nav-row{display:flex;align-items:center;justify-content:space-between;height:100%}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;padding:0 8px}
+    .nav-links{display:flex;gap:14px;align-items:center}
+    .nav-links a{padding:8px 10px;border-radius:8px;font-weight:500;color:#0b1220}
+    .nav-links a:hover{background:#f1f5ff}
+
+    .search-box{display:flex;align-items:center;border:1px solid #e6e9ef;padding:6px;border-radius:8px}
+    .search-box input{border:0;outline:0;padding:6px 8px;width:260px;background:transparent}
+
+    .actions{display:flex;align-items:center;gap:12px}
+    .icon-btn{display:inline-flex;align-items:center;gap:8px;padding:8px;border-radius:8px;cursor:pointer}
+    .badge{background:var(--accent);color:#fff;padding:4px 8px;border-radius:999px;font-size:12px}
+
+    /* hero */
+    .hero{margin-top:20px;background:linear-gradient(90deg,#233742 0%,#6a1515 100%);border-radius:14px;padding:22px;display:flex;gap:20px;align-items:center}
+    .hero-left{flex:1}
+    .hero-right{flex:1;display:flex;gap:12px;align-items:center;justify-content:center}
+    .hero-slide{width:100%;height:260px;border-radius:10px;background:#ddd;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .hero-slide img{height:100%;object-fit:cover}
+
+    /* categories */
+    .categories{display:flex;gap:12px;margin:18px 0;flex-wrap:wrap}
+    .category{background:var(--card);padding:10px;border-radius:12px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;min-width:160px;cursor:pointer}
+    .category img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+
+    /* grid */
+    .main-grid{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-top:18px}
+    @media (max-width:980px){.main-grid{grid-template-columns:1fr}}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+    h3{margin-bottom:4px}
+
+    /* products grid */
+    .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media (max-width:1100px){.products-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.products-grid{grid-template-columns:1fr}}
+
+    .product{border-radius:10px;overflow:hidden;border:1px solid #eef2f6;background:#fff}
+    .product .p-img{height:200px;overflow:hidden}
+    .product .p-img img{width:100%;height:100%;object-fit:cover}
+    .p-body{padding:12px}
+    .p-title{font-weight:600;margin-bottom:6px}
+    .p-price{color:var(--accent);font-weight:700;margin-top:8px}
+    .p-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;border:0;cursor:pointer}
+    .btn.secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+
+    /* right column filters */
+    .filters h4{margin-bottom:8px}
+    .price-range{display:flex;gap:8px;align-items:center}
+    .price-range input[type=range]{width:100%}
+
+    /* cart drawer */
+    .cart-drawer{position:fixed;right:20px;top:88px;width:380px;max-height:70vh;overflow:auto;border-radius:12px;box-shadow:var(--shadow);background:var(--card);padding:12px;display:none;z-index:1200}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #eee}
+    .cart-item img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+    .cart-footer{display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+
+    /* modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:1300}
+    .modal-card{width:min(980px,100%);background:#fff;padding:18px;border-radius:12px;display:flex;gap:16px;flex-wrap:wrap}
+    .modal-left{flex:1;min-width:260px}
+    .modal-right{flex:1.1;min-width:260px}
+    .thumbs{display:flex;gap:10px;margin-top:8px}
+    .thumbs img{width:60px;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+    .thumbs img.active{border-color:var(--accent)}
+
+    /* footer */
+    footer{margin-top:30px;background:#0b1220;color:#fff;padding:22px;border-radius:12px}
+    footer .f-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    @media (max-width:980px){footer .f-grid{grid-template-columns:repeat(2,1fr)}}
+    .f-grid h5{margin-bottom:8px}
+
+    /* misc */
+    .center{text-align:center}
+    .muted{color:var(--muted);font-size:13px}
+    .chip{display:inline-flex;padding:6px 10px;border-radius:999px;background:#f1f5ff;color:var(--accent)}
+    .scroll-top{position:fixed;right:20px;bottom:20px;background:var(--accent);color:#fff;padding:10px;border-radius:50%;display:none;cursor:pointer;box-shadow:var(--shadow)}
+
+    .form-row{display:flex;gap:8px;margin-bottom:10px}
+    .form-row input,.form-row textarea,select{flex:1;padding:10px;border-radius:8px;border:1px solid #e6e9ef}
+    .small{font-size:13px;color:var(--muted)}
+    .order-confirm{padding:30px;border-radius:12px;text-align:center}
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (common) -->
+  <header>
+    <div class="container nav-row">
+      <div class="brand">
+        <!-- Replace logo.png with your logo -->
+        <img src="/Users/shubhamjana/Downloads/images:logo.png" alt="logo" style="width:44px;height:44px;border-radius:8px;object-fit:cover">
+        shubhShop
+      </div>
+
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="search-box">
+          <input id="globalSearch" placeholder="Search products..." />
+          <button class="icon-btn" onclick="doSearch()">Search</button>
+        </div>
+
+        <nav class="nav-links">
+          <a href="#home" onclick="showSection('home')">Home</a>
+          <a href="#products" onclick="showSection('products')">Products</a>
+          <a href="#categories" onclick="showSection('categories')">Categories</a>
+          <a href="#about" onclick="showSection('about')">About</a>
+          <a href="#contact" onclick="showSection('contact')">Contact</a>
+        </nav>
+
+        <div class="actions">
+          <div class="icon-btn" id="cartToggle" onclick="toggleCart()">
+            🛒 <span id="cartCount" class="badge">0</span>
+          </div>
+          <div class="icon-btn" onclick="showSection('checkout')">Checkout</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container" id="app">
+
+    <!-- HOME (Step 1: Home Page) -->
+    <section id="home" class="hero card">
+      <div class="hero-left">
+        <h2>Welcome Shubho Shop</h2>
+        <p class="muted"> welcome my website bigbillon dayes will be start with on 23rd date expected pleasee subcribe vip membership for explore offer and supper support team our about </p>
+      </div>
+        <!-- Shop by Category -->
+        <div class="categories" id="categoryList">
+          <!-- populated by JS -->
+        </div>
+
+        <!-- Features -->
+        <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+          <div class="card" style="display:flex;gap:10px;align-items:center">
+            <div style="font-size:20px">🚚</div>
+            <div>
+              <div style="font-weight:700">Free Shipping</div>
+              <div class="muted small">On orders over ₹499</div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;gap:10px;align-items:center">
+            <div style="font-size:20px">🔒</div>
+            <div>
+              <div style="font-weight:700">Secure Payment</div>
+              <div class="muted small">Trusted gateways</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <button class="btn" onclick="showSection('products')">Shop Now</button>
+          <button class="btn secondary" onclick="showSection('about')">Learn More</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-slide" id="heroSlide">
+          <!-- Replace hero1.jpg / hero2.jpg / hero3.jpg with your hero images in images/ -->
+          <img src="/Users/shubhamjana/Downloads/sunglass photo.webp" alt="hero" onerror="this.src='/Users/shubhamjana/Downloads/sunglass photo.webp'">
+          <img src="/Users/shubhamjana/Downloads/home essential photo 333.webp" alt="hero" onerror="this.src='/Users/shubhamjana/Downloads/home essential photo 333.webp'">
+    </section>
+
+    <!-- MAIN GRID: Products + Filters (Step 2: Products Page) -->
+    <section id="products" class="main-grid" style="display:none;margin-top:18px">
+      <!-- LEFT: Products -->
+      <div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3>Latest Products</h3>
+            <div class="muted">Showing <span id="resultCount">0</span> items</div>
+          </div>
+
+          <!-- filters bar -->
+          <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+            <div class="chip" id="activeCategory">All</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <label class="small">Sort:</label>
+              <select id="sortSelect" onchange="applyFilters()">
+                <option value="default">Default</option>
+                <option value="price-asc">Price ↑</option>
+                <option value="price-desc">Price ↓</option>
+                <option value="rating-desc">Rating</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Products grid -->
+          <div style="margin-top:14px" class="products-grid" id="productsGrid">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- Search results or product view placeholder -->
+        <div id="searchResults" style="margin-top:18px"></div>
+      </div>
+
+      <!-- RIGHT: Filters & Cart Summary -->
+      <aside>
+        <div class="card filters">
+          <h4>Category Filter</h4>
+          <div id="categoryFilter"></div>
+
+          <hr style="margin:12px 0;opacity:0.06" />
+
+          <h4>Price Range</h4>
+          <div class="price-range">
+            <span class="small">₹<span id="minPriceText">0</span></span>
+            <input type="range" id="priceRange" min="0" max="5000" value="5000" oninput="onPriceRangeChange(this.value)">
+            <span class="small">₹<span id="maxPriceText">5000</span></span>
+          </div>
+
+          <hr style="margin:12px 0;opacity:0.06" />
+
+          <h4>Features</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <label><input type="checkbox" onchange="applyFilters()" id="featFreeShip"> Free Shipping</label>
+            <label><input type="checkbox" onchange="applyFilters()" id="featInStock"> In Stock</label>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h4>Cart Summary</h4>
+          <div id="miniCartList" style="min-height:80px" class="muted">Cart is empty</div>
+          <div class="cart-footer" style="margin-top:8px">
+            <strong>Total: ₹<span id="cartTotal">0</span></strong>
+            <button class="btn" onclick="showSection('checkout')">Go to Checkout</button>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+
+    <!-- PRODUCT MODAL (Step 3: Product View Page) -->
+    <div class="modal" id="productModal" onclick="closeModal(event)">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-left">
+          <div style="height:360px;overflow:hidden;border-radius:10px" id="modalMainImageWrap">
+            <img id="modalMainImage" src="/Users/shubhamjana/Downloads/mobile photo.webp" alt="product" style="width:100%;height:100%;object-fit:cover">
+          </div>
+          <div class="thumbs" id="modalThumbs"></div>
+        </div>
+
+        <div class="modal-right">
+          <h3 id="modalTitle">Product Title</h3>
+          <div class="muted" id="modalRating">★★★★☆ (4.3)</div>
+          <p id="modalDesc" style="margin-top:8px" class="muted">Product short description here.</p>
+
+          <div style="margin-top:12px">
+            <div class="p-price" id="modalPrice">₹0</div>
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+              <label>Qty</label>
+              <input type="number" id="modalQty" value="1" min="1" style="width:80px;padding:8px;border-radius:8px;border:1px solid #e6e9ef">
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <button class="btn" onclick="addToCartFromModal()">Add to Cart</button>
+              <button class="btn secondary" onclick="closeModal()">Close</button>
+            </div>
+
+            <div id="modalRelated" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART DRAWER (Step 5: Cart Page elements shown here as drawer) -->
+    <div class="cart-drawer" id="cartDrawer">
+      <h4>Your Cart</h4>
+      <div id="cartItemsArea"></div>
+      <div style="margin-top:12px" class="cart-footer">
+        <div>
+          <div class="muted small">Subtotal</div>
+          <strong>₹<span id="drawerTotal">0</span></strong>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="btn" onclick="showSection('checkout');toggleCart(false)">Checkout</button>
+          <button class="btn secondary" onclick="clearCart()">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKOUT (Step 6: Checkout Page) -->
+    <section id="checkout" style="display:none;margin-top:18px">
+      <div class="card">
+        <h3>Checkout</h3>
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+          <form id="checkoutForm">
+            <h4>Shipping Information</h4>
+            <div class="form-row">
+              <input type="text" id="shipName" placeholder="Full name" required>
+            </div>
+            <div class="form-row">
+              <input type="email" id="shipEmail" placeholder="Email" required>
+            </div>
+            <div class="form-row">
+              <input type="text" id="shipAddress" placeholder="Address line" required>
+            </div>
+            <div class="form-row">
+              <input type="text" id="shipCity" placeholder="City" required>
+              <input type="text" id="shipPincode" placeholder="Pincode" required>
+            </div>
+            <div class="form-row">
+              <select id="shipState" required>
+                <option value="">Select state</option>
+                <option>Andhra Pradesh</option>
+                <option>Arunachal Pradesh</option>
+                <option>Assam</option>
+                <option>Bhiar</option>
+                <option>Chhattishghar</option>
+                <option>goa</option>
+                <optiopn>Gujrat</optiopn>
+                <option>Haryana</option>
+                <option>Himachal Pradesh</option>
+                <option>Jharkhand</option>
+                <option>karnataka</option>
+                <option>Kerala</option>
+                <option>Madhya Pradesh</option>
+                <option>Maharastra</option>
+                <option>Manipur</option>
+                <option>Meghalaya</option>
+                <option>Mizoram</option>
+                <option>Nagaland</option>
+                <option>Odisha</option>
+                <option>Punjab</option>
+                <option>Rajasthan</option>
+                <option>Sikkim</option>
+                <option>Tamil Nadu</option>
+                <option>Telengana</option>
+                <option>Tripura</option>
+                <option>uttarakhand</option>
+                <option>Uttar Pradesh</option>
+                <option>Westbengal</option>
+              </select>
+              <input type="tel" id="shipPhone" placeholder="Phone" required>
+            </div>
+
+            <div style="margin-top:12px">
+              <button class="btn" type="button" onclick="placeOrder()">Place Order</button>
+            </div>
+          </form>
+
+          <aside>
+            <div class="card">
+              <h4>Order Summary</h4>
+              <div id="orderSummaryList" style="min-height:80px" class="muted">No items</div>
+              <div style="margin-top:12px" class="cart-footer">
+                <div>
+                  <div class="muted small">Total</div>
+                  <strong>₹<span id="orderTotal">0</span></strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER CONFIRMATION (Step 7) -->
+    <section id="orderConfirm" style="display:none;margin-top:18px">
+      <div class="card order-confirm">
+        <h2>Order Confirmed 🎉</h2>
+        <p class="muted" id="confirmMsg">Thank you for your purchase.</p>
+        <div style="margin-top:12px">
+          <strong>Order No:</strong> <span id="confirmOrderNo">-</span>
+        </div>
+        <div style="margin-top:8px">
+          <strong>Status:</strong> <span id="confirmStatus">Processing</span>
+        </div>
+        <div style="margin-top:14px">
+          <button class="btn" onclick="showSection('home')">Continue Shopping</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES (Step 4: Category Page) -->
+    <section id="categories" style="display:none;margin-top:18px">
+      <div class="card">
+        <h3>Categories</h3>
+        <div id="categoriesGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT US (Step 8) -->
+    <section id="about" style="display:none;margin-top:18px">
+      <div class="card">
+        <h3>About Us</h3>
+        <div style="display:flex;gap:16px;align-items:center;margin-top:12px;flex-wrap:wrap">
+          <!-- Replace about.jpg with your image -->
+          <img src="/Users/shubhamjana/Downloads/mobile photo.webp" alt="about" style="width:320px;height:200px;object-fit:cover;border-radius:10px" onerror="this.src='images/about-placeholder.png'">
+          <div>
+            <p class="muted">We are Shubhoshop —  a website section that tells the brand's story, introduces its team, and explains its mission, vision, and how it operates to build trust and a connection with customers.</p>
+            <ul style="margin-top:10px">
+              <li>Quality products</li>
+              <li>Secure payments</li>
+              <li>No:1 product list</li>
+              <li>Fast delivery</li>
+              <li>Excilent coustomers support</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <h4>Testimonials</h4>
+          <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap">
+            <div class="card" style="flex:1">
+              <strong>Shubham jana</strong>
+              <p class="muted small">"Great products and quick delivery!"</p>
+            </div>
+            <div class="card" style="flex:1">
+              <strong>Utpal mondal</strong>
+              <p class="muted small">"Easy checkout and good support."</p>
+            </div>
+            <div class="card" style="flex:1">
+                <strong>Aksh pal</strong>
+                <p class="muted small">"good built quality."</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT (Step 9) -->
+    <section id="contact" style="display:none;margin-top:18px">
+      <div class="card">
+        <h3>Contact Us</h3>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">
+          <div style="flex:1;min-width:280px">
+            <h4>Contact Info</h4>
+            <p class="muted">Email: support@Shubhoshop.com<br>Phone: +91 9933779209</p>
+
+            <div style="margin-top:12px">
+              <h4>Send a message</h4>
+              <form id="contactForm">
+                <div class="form-row">
+                  <input type="text" id="cname" placeholder="Name" required>
+                </div>
+                <div class="form-row">
+                  <input type="email" id="cemail" placeholder="Email" required>
+                </div>
+                <div class="form-row">
+                  <textarea id="cmessage" placeholder="Your message" rows="4" required></textarea>
+                </div>
+                <div>
+                  <button class="btn" type="submit">Send</button>
+                </div>
+              </form>
+              <div id="contactMsg" style="margin-top:8px"></div>
+            </div>
+          </div>
+
+          <div style="flex:1;min-width:280px">
+            <h4>Location</h4>
+            <!-- Replace map.png with your map image if desired -->
+            <img src="/Users/shubhamjana/Downloads/shubho shop photo.jpg" alt="map" style="width:100%;height:220px;object-fit:cover;border-radius:10px" onerror="this.src='/Users/shubhamjana/Downloads/shubho shop photo.jpg'">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH (Step 10: Search Page) -->
+    <section id="searchPage" style="display:none;margin-top:18px">
+      <div class="card">
+        <h3>Search Results</h3>
+        <div id="searchResultsList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER (common) -->
+    <footer style="margin-top:28px">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <h3>ShubhoShop</h3>
+            <div class="muted small">Demo e-commerce template</div>
+          </div>
+          <div class="f-grid" style="flex:1">
+            <div>
+              <h5>Company</h5>
+              <a href="#about" onclick="showSection('about')">About</a>
+            </div>
+            <div>
+              <h5>Help</h5>
+              <a href="#contact" onclick="showSection('contact')">Contact</a>
+            </div>
+            <div>
+              <h5>Legal</h5>
+              <a href="#">Privacy</a>
+            </div>
+            <div>
+              <h5>Follow</h5>
+              <div style="display:flex;gap:8px">
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">facebook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <div class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+  </main>
+
+  <!-- jQuery (for contact form validation demo) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Main JS -->
+  <script>
+    /* ============================
+       Replace images in /images folder (filenames used below)
+       Example image filenames (place these in the images/ folder):
+         logo.png, hero1.jpg, hero2.jpg, hero3.jpg,
+         category-all.jpg, category-electronics.jpg, category-fashion.jpg, category-home.jpg, category-books.jpg,
+         p1-1.jpg, p1-2.jpg, p2-1.jpg, p3-1.jpg, p4-1.jpg, p5-1.jpg, p6-1.jpg,
+         about.jpg, map.png, product-placeholder.png, hero-placeholder.png, category-placeholder.png
+       Update filenames inside PRODUCTS / CATEGORIES arrays if you change them.
+    ============================ */
+
+    const CATEGORIES = [
+      {id:'all', title:'All', img:'/Users/shubhamjana/Downloads/all products photo.jpg', desc:'All products'},
+      {id:'electronics', title:'Electronics', img:'/Users/shubhamjana/Downloads/ electronic photo.jpg', desc:'Phones & gadgets'},
+      {id:'fashion', title:'Fashion', img:'/Users/shubhamjana/Downloads/clothes photo.jpeg', desc:'Clothes & accessories'},
+      {id:'home', title:'Home', img:'/Users/shubhamjana/Downloads/home essential photo 333.webp', desc:'Home essentials'},
+      {id:'books', title:'Books', img:'/Users/shubhamjana/Downloads/statinory immages.jpg', desc:'Books & stationery'}
+    ];
+
+    const PRODUCTS = [
+      {id:1, title:'Wireless Headphones', category:'electronics', price:1299, rating:4.5, images:['/Users/shubhamjana/Downloads/wirless headphones photo.webp','/Users/shubhamjana/Downloads/wirless headphones 22.webp','/Users/shubhamjana/Downloads/headphones immage.jpg'], desc:'Comfortable wireless headphones', stock:true, freeShip:true},
+      {id:2, title:'Smart Watch', category:'electronics', price:3499, rating:4.2, images:['/Users/shubhamjana/Downloads/smart wathes.webp','/Users/shubhamjana/Downloads/samrt wathes 1.jpeg','/Users/shubhamjana/Downloads/Best Smart Watches.webp'], desc:'Feature packed smartwatch', stock:true, freeShip:false},
+      {id:3, title:"Men's Jacket", category:'fashion', price:1999, rating:4.7, images:['/Users/shubhamjana/Downloads/manes jacket.webp','/Users/shubhamjana/Downloads/39827108-16449666.avif','/Users/shubhamjana/Downloads/WMJK005309_1.jpg'], desc:'Warm and stylish jacket', stock:true, freeShip:true},
+      {id:4, title:'Wooden Table Lamp', category:'home', price:899, rating:4.0, images:['/Users/shubhamjana/Downloads/wooden table lamp.webp','/Users/shubhamjana/Downloads/hexspot-beige_brown-wooden-table-lamp-1.jpg','/Users/shubhamjana/Downloads/e4e8ed457e41c1acacfba5d1a4975d66.jpg'], desc:'Handcrafted table lamp', stock:false, freeShip:false},
+      {id:5, title:'Fiction Novel', category:'books', price:399, rating:4.8, images:['/Users/shubhamjana/Downloads/fiction novels.webp','/Users/shubhamjana/Downloads/810qFQ7+LGL._UF1000,1000_QL80_.jpg','/Users/shubhamjana/Downloads/8475064.jpg'], desc:'Bestselling fiction', stock:true, freeShip:true},
+      {id:6, title:'Sunglasses', category:'fashion', price:699, rating:4.1, images:['/Users/shubhamjana/Downloads/sunglass photo.webp','/Users/shubhamjana/Downloads/sunglasses-types.webp','/Users/shubhamjana/Downloads/First-Lens-Octagon-Geometric-Sunglass-Common-2.webp'], desc:'Polarized sunglasses', stock:true, freeShip:false},
+    ];
+
+    /* App state */
+    let state = {
+      products: PRODUCTS.slice(),
+      cart: {},           // { productId: { product, qty } }
+      activeCategory: 'all',
+      priceMax: 5000,
+      heroIndex: 0,
+      searchQuery: '',
+    };
+
+    /* -----------------
+       Initialization
+       -----------------*/
+    function init(){
+      renderCategories();
+      renderCategoryFilter();
+      renderProducts();
+      renderCartSummary();
+      setupHeroSlider();
+      setupContactValidation();
+      $(window).on('scroll', onScroll);
+
+      const maxP = Math.max(...PRODUCTS.map(p=>p.price), 5000);
+      const priceRange = document.getElementById('priceRange');
+      if(priceRange){
+        priceRange.max = Math.max(5000, maxP);
+        priceRange.value = Math.max(5000, maxP);
+        document.getElementById('maxPriceText').innerText = priceRange.value;
+      }
+      const minTxt = document.getElementById('minPriceText');
+      if(minTxt) minTxt.innerText = 0;
+    }
+
+    /* -----------------
+       Render functions
+       -----------------*/
+    function renderCategories(){
+      const el = document.getElementById('categoryList');
+      if(!el) return;
+      el.innerHTML = '';
+      for(const c of CATEGORIES){
+        const node = document.createElement('div');
+        node.className = 'category';
+        node.innerHTML = `
+          <img src="${c.img}" alt="${c.title}" onerror="this.src='images/category-placeholder.png'">
+          <div>
+            <div style="font-weight:600">${c.title}</div>
+            <div class="muted small">${c.desc}</div>
+          </div>
+        `;
+        node.onclick = ()=>{ setCategory(c.id); };
+        el.appendChild(node);
+      }
+    }
+
+    function renderCategoryFilter(){
+      const el = document.getElementById('categoryFilter');
+      if(!el) return;
+      el.innerHTML = '';
+      for(const c of CATEGORIES){
+        const row = document.createElement('div');
+        row.style.display='flex';
+        row.style.justifyContent='space-between';
+        row.style.padding='6px 0';
+        row.style.cursor='pointer';
+        row.innerHTML = `<span>${c.title}</span><span class="small">${PRODUCTS.filter(p => c.id === 'all' ? true : p.category === c.id).length}</span>`;
+        row.onclick = ()=>{ setCategory(c.id); };
+        el.appendChild(row);
+      }
+    }
+
+    function renderProducts(){
+      const grid = document.getElementById('productsGrid');
+      if(!grid) return;
+      // apply filters
+      let list = PRODUCTS.filter(p=>{
+        if(state.activeCategory !== 'all' && p.category !== state.activeCategory) return false;
+        if(p.price > state.priceMax) return false;
+        const freeShipEl = document.getElementById('featFreeShip');
+        if(freeShipEl && freeShipEl.checked && !p.freeShip) return false;
+        const inStockEl = document.getElementById('featInStock');
+        if(inStockEl && inStockEl.checked && !p.stock) return false;
+        if(state.searchQuery){
+          const q = state.searchQuery.toLowerCase();
+          if(!p.title.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      // sort
+      const sortEl = document.getElementById('sortSelect');
+      const sort = sortEl ? sortEl.value : 'default';
+      if(sort === 'price-asc') list.sort((a,b)=>a.price-b.price);
+      if(sort === 'price-desc') list.sort((a,b)=>b.price-a.price);
+      if(sort === 'rating-desc') list.sort((a,b)=>b.rating-a.rating);
+
+      grid.innerHTML = '';
+      for(const p of list){
+        const card = document.createElement('div');
+        card.className = 'product';
+        card.innerHTML = `
+          <div class="p-img"><img src="${p.images[0]}" alt="${p.title}" onerror="this.src='images/product-placeholder.png'"></div>
+          <div class="p-body">
+            <div class="p-title">${p.title}</div>
+            <div class="muted small">${p.category}</div>
+            <div class="p-meta">
+              <div><span class="p-price">₹${p.price}</span></div>
+              <div style="display:flex;gap:8px">
+                <button class="btn secondary" onclick="viewProduct(${p.id})">View</button>
+                <button class="btn" onclick="addToCart(${p.id})">Add</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+      const rc = document.getElementById('resultCount');
+      if(rc) rc.innerText = list.length;
+    }
+
+    function renderCategoriesPage(){
+      const grid = document.getElementById('categoriesGrid');
+      if(!grid) return;
+      grid.innerHTML = '';
+      for(const c of CATEGORIES){
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <img src="${c.img}" alt="${c.title}" style="height:180px;object-fit:cover;border-radius:8px" onerror="this.src='images/category-placeholder.png'">
+          <h4 style="margin-top:8px">${c.title}</h4>
+          <p class="muted small">${c.desc}</p>
+        `;
+        grid.appendChild(div);
+      }
+    }
+
+    function renderCartSummary(){
+      const mini = document.getElementById('miniCartList');
+      const countEl = document.getElementById('cartCount');
+      const totalEl = document.getElementById('cartTotal');
+      const drawerTotal = document.getElementById('drawerTotal');
+      let total = 0, count = 0;
+      const items = Object.values(state.cart);
+
+      if(items.length === 0){
+        if(mini) mini.innerHTML = 'Cart is empty';
+        const area = document.getElementById('cartItemsArea');
+        if(area) area.innerHTML = '<div class="muted">No items</div>';
+      } else {
+        if(mini) mini.innerHTML = '';
+        for(const it of items){
+          const r = document.createElement('div');
+          r.style.display='flex';
+          r.style.justifyContent='space-between';
+          r.style.alignItems='center';
+          r.style.padding='6px 0';
+          r.innerHTML = `
+            <div style="display:flex;gap:10px;align-items:center">
+              <img src="${it.product.images[0]}" onerror="this.src='images/product-placeholder.png'" style="width:56px;height:56px;object-fit:cover;border-radius:8px">
+              <div>
+                <div style="font-weight:600">${it.product.title}</div>
+                <div class="small muted">₹${it.product.price} x ${it.qty}</div>
+              </div>
+            </div>
+            <div>₹${it.product.price * it.qty}</div>
+          `;
+          if(mini) mini.appendChild(r);
+          total += it.product.price * it.qty;
+          count += it.qty;
+        }
+
+        const area = document.getElementById('cartItemsArea');
+        if(area){
+          area.innerHTML = '';
+          for(const it of items){
+            const node = document.createElement('div');
+            node.className = 'cart-item';
+            node.innerHTML = `
+              <img src="${it.product.images[0]}" onerror="this.src='images/product-placeholder.png'">
+              <div style="flex:1">
+                <div style="font-weight:600">${it.product.title}</div>
+                <div class="small muted">₹${it.product.price}</div>
+                <div style="margin-top:6px;display:flex;gap:6px;align-items:center">
+                  <button class="btn secondary" style="padding:6px" onclick="changeQty(${it.product.id}, -1)">-</button>
+                  <div style="min-width:28px;text-align:center">${it.qty}</div>
+                  <button class="btn secondary" style="padding:6px" onclick="changeQty(${it.product.id}, 1)">+</button>
+                  <button class="btn" style="padding:6px" onclick="removeFromCart(${it.product.id})">Remove</button>
+                </div>
+              </div>
+            `;
+            area.appendChild(node);
+          }
+        }
+      }
+
+      if(countEl) countEl.innerText = count;
+      if(totalEl) totalEl.innerText = total;
+      if(drawerTotal) drawerTotal.innerText = total;
+      const orderTotalEl = document.getElementById('orderTotal');
+      if(orderTotalEl) orderTotalEl.innerText = total;
+    }
+
+    /* -----------------
+       Actions & utilities
+       -----------------*/
+    function setCategory(id){
+      state.activeCategory = id;
+      const catName = (CATEGORIES.find(c=>c.id===id) || {}).title || 'All';
+      const activeCategoryEl = document.getElementById('activeCategory');
+      if(activeCategoryEl) activeCategoryEl.innerText = catName;
+      applyFilters();
+      showSection('products');
+    }
+
+    function onPriceRangeChange(val){
+      state.priceMax = Number(val);
+      const maxTxt = document.getElementById('maxPriceText');
+      if(maxTxt) maxTxt.innerText = val;
+      applyFilters();
+    }
+
+    function applyFilters(){
+      const search = document.getElementById('globalSearch');
+      state.searchQuery = search ? search.value.trim() : '';
+      renderProducts();
+    }
+
+    function doSearch(){
+      const search = document.getElementById('globalSearch');
+      state.searchQuery = search ? search.value.trim() : '';
+      showSection('searchPage');
+      const results = PRODUCTS.filter(p=>{
+        const q = state.searchQuery.toLowerCase();
+        return p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+      });
+      const el = document.getElementById('searchResultsList');
+      if(!el) return;
+      el.innerHTML = '';
+      if(results.length === 0){ el.innerHTML = '<div class="muted">No results found.</div>'; return; }
+      for(const p of results){
+        const node = document.createElement('div');
+        node.className='card';
+        node.style.display='flex';
+        node.style.alignItems='center';
+        node.style.gap='12px';
+        node.style.marginBottom='8px';
+        node.innerHTML = `
+          <img src="${p.images[0]}" style="width:120px;height:80px;object-fit:cover;border-radius:8px" onerror="this.src='images/product-placeholder.png'">
+          <div style="flex:1">
+            <div style="font-weight:600">${p.title}</div>
+            <div class="muted small">₹${p.price}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <button class="btn" onclick="viewProduct(${p.id})">View</button>
+            <button class="btn secondary" onclick="addToCart(${p.id})">Add</button>
+          </div>
+        `;
+        el.appendChild(node);
+      }
+    }
+
+    function viewProduct(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      openModalWithProduct(p);
+    }
+
+    function openModalWithProduct(p){
+      const modal = document.getElementById('productModal');
+      if(modal) modal.style.display='flex';
+      document.getElementById('modalTitle').innerText = p.title;
+      document.getElementById('modalDesc').innerText = p.desc;
+      document.getElementById('modalPrice').innerText = '₹' + p.price;
+      document.getElementById('modalRating').innerText = '★'.repeat(Math.round(p.rating)) + ' ('+p.rating+')';
+      document.getElementById('modalMainImage').src = p.images[0] || 'images/product-placeholder.png';
+      const thumbs = document.getElementById('modalThumbs');
+      thumbs.innerHTML = '';
+      p.images.forEach((img, i)=>{
+        const t = document.createElement('img');
+        t.src = img; t.alt='thumb';
+        t.onclick = ()=>{ document.getElementById('modalMainImage').src = img; document.querySelectorAll('#modalThumbs img').forEach(x=>x.classList.remove('active')); t.classList.add('active'); };
+        if(i===0) t.classList.add('active');
+        t.onerror = function(){ this.src='images/product-placeholder.png' };
+        thumbs.appendChild(t);
+      });
+      document.getElementById('modalQty').value = 1;
+      const related = PRODUCTS.filter(x=>x.category===p.category && x.id!==p.id).slice(0,3);
+      const relWrap = document.getElementById('modalRelated');
+      relWrap.innerHTML = '<h4 style="margin-top:12px">Related</h4>';
+      related.forEach(r=>{
+        const d = document.createElement('div');
+        d.style.display='flex';
+        d.style.justifyContent='space-between';
+        d.style.alignItems='center';
+        d.style.padding='6px 0';
+        d.innerHTML = `${r.title}<div>₹${r.price}</div>`;
+        relWrap.appendChild(d);
+      });
+      if(modal) modal.dataset.productId = p.id;
+    }
+
+    function closeModal(e){
+      const modal = document.getElementById('productModal');
+      if(modal) modal.style.display='none';
+    }
+
+    function addToCartFromModal(){
+      const modal = document.getElementById('productModal');
+      if(!modal) return;
+      const id = Number(modal.dataset.productId);
+      const qty = Number(document.getElementById('modalQty').value) || 1;
+      addToCart(id, qty);
+      closeModal();
+    }
+
+    function addToCart(id, qty=1){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) { alert('Product not found'); return; }
+      if(state.cart[id]) state.cart[id].qty += qty;
+      else state.cart[id] = {product:p, qty:qty};
+      renderCartSummary();
+      toggleCart(true);
+    }
+
+    function changeQty(id, delta){
+      if(!state.cart[id]) return;
+      state.cart[id].qty += delta;
+      if(state.cart[id].qty <= 0) delete state.cart[id];
+      renderCartSummary();
+    }
+
+    function removeFromCart(id){
+      delete state.cart[id];
+      renderCartSummary();
+    }
+
+    function clearCart(){
+      state.cart = {};
+      renderCartSummary();
+    }
+
+    function toggleCart(show){
+      const drawer = document.getElementById('cartDrawer');
+      if(!drawer) return;
+      if(typeof show === 'undefined') show = drawer.style.display === 'none';
+      drawer.style.display = show ? 'block' : 'none';
+    }
+
+    function showSection(name){
+      const all = ['home','products','categories','about','contact','checkout','orderConfirm','searchPage'];
+      all.forEach(s=>{
+        const el = document.getElementById(s);
+        if(el) el.style.display = (s === name) ? 'block' : 'none';
+      });
+
+      if(name === 'products'){
+        const pg = document.getElementById('products');
+        if(pg) pg.scrollIntoView({behavior:'smooth'});
+      }
+      if(name === 'categories') renderCategoriesPage();
+      if(name === 'checkout') {
+        const list = document.getElementById('orderSummaryList');
+        if(list) list.innerHTML = '';
+        const items = Object.values(state.cart);
+        if(items.length === 0 && list) list.innerHTML = '<div class="muted">No items in cart</div>';
+        else items.forEach(it=>{
+          const r = document.createElement('div');
+          r.style.display='flex';
+          r.style.justifyContent='space-between';
+          r.style.marginBottom='6px';
+          r.innerHTML = `<div>${it.product.title} x ${it.qty}</div><div>₹${it.product.price * it.qty}</div>`;
+          list.appendChild(r);
+        });
+      }
+      toggleCart(false);
+    }
+
+    function placeOrder(){
+      const name = document.getElementById('shipName').value.trim();
+      const email = document.getElementById('shipEmail').value.trim();
+      if(!name || !email) { alert('Please fill required fields'); return; }
+      const items = Object.values(state.cart);
+      if(items.length === 0){ alert('Cart is empty'); return; }
+      const orderNo = 'ORD-' + Date.now();
+      document.getElementById('confirmOrderNo').innerText = orderNo;
+      document.getElementById('confirmStatus').innerText = 'Confirmed';
+      document.getElementById('confirmMsg').innerText = 'Your order has been received and is being processed.';
+      state.cart = {};
+      renderCartSummary();
+      showSection('orderConfirm');
+    }
+
+    function setupHeroSlider(){
+      const slides = ['images/hero1.jpg','images/hero2.jpg','images/hero3.jpg'];
+      const imgEl = document.querySelector('#heroSlide img');
+      if(!imgEl) return;
+      setInterval(()=>{
+        state.heroIndex = (state.heroIndex + 1) % slides.length;
+        imgEl.src = slides[state.heroIndex];
+      }, 4000);
+    }
+
+    function onScroll(){
+      const topBtn = document.getElementById('scrollTop');
+      if(topBtn) topBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
+    }
+
+    window.addEventListener('load', ()=>{ init(); showSection('home'); });
+    window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+    /* Contact form validation (Step 9) - jQuery used */
+    function setupContactValidation(){
+      $(function(){
+        $('#contactForm').on('submit', function(e){
+          e.preventDefault();
+          const name = $('#cname').val().trim();
+          const email = $('#cemail').val().trim();
+          const msg = $('#cmessage').val().trim();
+          if(!name || !email || !msg){
+            $('#contactMsg').text('Please fill all fields').css('color','crimson');
+            return;
+          }
+          const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if(!re.test(email)){ $('#contactMsg').text('Invalid email').css('color','crimson'); return; }
+          $('#contactMsg').text('Sending...').css('color','var(--muted)');
+          setTimeout(()=>{ $('#contactMsg').text('Message sent! We will contact you soon.').css('color','green'); $('#contactForm')[0].reset(); }, 900);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
